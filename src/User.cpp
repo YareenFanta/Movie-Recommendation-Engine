@@ -1,4 +1,5 @@
 #include "User.h"
+#include <stdexcept>
 
 User::User(std::string name, rank_map ranking, std::shared_ptr<RecommendationSystem> recommendation)
     :_name(std::move(name)),_ranking(std::move(ranking)), _recommendation(std::move(recommendation)){}
@@ -29,6 +30,9 @@ sp_movie User::get_rs_recommendation_by_cf(const int k) {
 double User::get_rs_prediction_score_for_movie(const std::string& name,
                                                const int year, const int k) {
     const sp_movie movie = _recommendation->get_movie(name, year);
+    if (!movie) {
+        throw std::invalid_argument("Movie not found in RecommendationSystem");
+    }
     return _recommendation->predict_movie_score(*this, movie, k);
 }
 

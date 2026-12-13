@@ -21,7 +21,10 @@ std::size_t sp_movie_hash(const sp_movie& movie){
  * @param m2
  * @return true if the year and name are equal else false
  */
-bool sp_movie_equal(const sp_movie& m1,const sp_movie& m2){
+bool sp_movie_equal(const sp_movie& m1, const sp_movie& m2) {
+    if (!m1 || !m2) {
+        return m1 == m2;
+    }
     return !(*m1 < *m2) && !(*m2 < *m1);
 }
 
